@@ -5,16 +5,22 @@ import { errorResponse } from "./respond";
 export type OriginEnv = Env & { PREVIEW_ORIGIN?: string };
 
 /**
- * The set of origins allowed to call write endpoints. Both the apex and `www` are listed:
- * the apex (`moolresha.com`) is the domain actually used everywhere else (DNS, Turnstile
- * hostnames, launch planning) and is the Cloudflare Pages custom domain; `www` is kept too
- * in case it is ever added as a second custom domain or redirect target.
+ * The set of origins allowed to call write endpoints. `moolresha.in` became the canonical
+ * domain on 1 Dec 2026 (`moolresha.com`/`www` now 301-redirect to it, see Cloudflare Redirect
+ * Rules on the `.com` zone); `.com` stays listed here too since the redirect only covers
+ * browser navigation, not direct API calls, and because reverting the redirect should not
+ * require a code change. All four (apex + www, both TLDs) are Cloudflare Pages custom domains
+ * on the same project.
  */
 export const ALLOWED_ORIGINS = (env: OriginEnv): Set<string> =>
   new Set(
-    ["https://moolresha.com", "https://www.moolresha.com", env.PREVIEW_ORIGIN].filter(
-      (o): o is string => typeof o === "string" && o.length > 0,
-    ),
+    [
+      "https://moolresha.in",
+      "https://www.moolresha.in",
+      "https://moolresha.com",
+      "https://www.moolresha.com",
+      env.PREVIEW_ORIGIN,
+    ].filter((o): o is string => typeof o === "string" && o.length > 0),
   );
 
 /** Returns a 403 `origin_not_allowed` response when the Origin header is missing or not allowed, else null. */

@@ -20,7 +20,7 @@ export const ERROR_MESSAGES: Readonly<Record<string, string>> = {
   invalid_anon_id: 'Something went wrong on our side. Please try again.',
   consent_required:
     'Please tick the consent box for each contact detail you entered, and confirm you are 18 or older.',
-  origin_not_allowed: 'Feedback can only be sent from moolresha.com.',
+  origin_not_allowed: 'Feedback can only be sent from the MoolResha website.',
   bot_check_failed: "We couldn't confirm you're not a bot. Please try again.",
   notice_outdated:
     'Our privacy notice was updated. Please reload the page to see it before signing up.',

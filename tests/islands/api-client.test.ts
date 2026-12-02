@@ -138,7 +138,7 @@ describe('post: error codes', () => {
     expect(ERROR_MESSAGES.invalid_request).toBe(
       "Something in your answer didn't go through. Please check and try again.",
     );
-    expect(ERROR_MESSAGES.origin_not_allowed).toBe('Feedback can only be sent from moolresha.com.');
+    expect(ERROR_MESSAGES.origin_not_allowed).toBe('Feedback can only be sent from the MoolResha website.');
     expect(ERROR_MESSAGES.bot_check_failed).toBe("We couldn't confirm you're not a bot. Please try again.");
     expect(ERROR_MESSAGES.storage_unavailable).toBe(
       'Feedback is temporarily unavailable. Everything on this page is still here to read.',

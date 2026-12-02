@@ -20,19 +20,28 @@ const req = (headers: Record<string, string> = {}, method = "POST") =>
   new Request("https://www.moolresha.com/api/feedback", { method, headers });
 
 describe("origin", () => {
-  it("allows the apex, www and preview origins", () => {
+  it("allows both TLDs' apex and www, plus the preview origin", () => {
     const set = ALLOWED_ORIGINS(env);
+    expect(set.has("https://moolresha.in")).toBe(true);
+    expect(set.has("https://www.moolresha.in")).toBe(true);
     expect(set.has("https://moolresha.com")).toBe(true);
     expect(set.has("https://www.moolresha.com")).toBe(true);
     expect(set.has("https://feature-x.moolresha-web.pages.dev")).toBe(true);
   });
 
-  it("ignores an unset PREVIEW_ORIGIN, keeping just the apex and www", () => {
+  it("ignores an unset PREVIEW_ORIGIN, keeping just the four production origins", () => {
     const set = ALLOWED_ORIGINS({ IDENTITY_SALT_SEED: "x" } as unknown as Env);
-    expect([...set]).toEqual(["https://moolresha.com", "https://www.moolresha.com"]);
+    expect([...set]).toEqual([
+      "https://moolresha.in",
+      "https://www.moolresha.in",
+      "https://moolresha.com",
+      "https://www.moolresha.com",
+    ]);
   });
 
-  it("returns null for the apex or the www origin", () => {
+  it("returns null for the apex or www origin, on either TLD", () => {
+    expect(checkOrigin(req({ Origin: "https://moolresha.in" }), env)).toBeNull();
+    expect(checkOrigin(req({ Origin: "https://www.moolresha.in" }), env)).toBeNull();
     expect(checkOrigin(req({ Origin: "https://moolresha.com" }), env)).toBeNull();
     expect(checkOrigin(req({ Origin: "https://www.moolresha.com" }), env)).toBeNull();
   });

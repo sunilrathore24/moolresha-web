@@ -233,7 +233,7 @@ describe('messages, retries and persistence', () => {
   });
 
   it.each([
-    [403, 'origin_not_allowed', /moolresha\.com/],
+    [403, 'origin_not_allowed', /MoolResha website/],
     [409, 'notice_outdated', /privacy notice/],
     [503, 'storage_unavailable', /temporarily unavailable/],
   ])('maps %s %s to its message', async (status, error, re) => {

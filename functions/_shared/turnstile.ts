@@ -4,11 +4,19 @@ export const TURNSTILE_VERIFY_URL = 'https://challenges.cloudflare.com/turnstile
 export const TURNSTILE_TIMEOUT_MS = 5000;
 
 /**
- * Production hostnames. Both the apex (the actual Cloudflare Pages custom domain) and
- * `www` are listed, matching origin.ts and the Turnstile widget's configured hostnames.
+ * Production hostnames. `moolresha.in` became canonical on 1 Dec 2026 (`.com` now redirects
+ * to it); both TLDs' apex and `www` stay listed here, matching origin.ts and the Turnstile
+ * widget's configured hostnames (dashboard: Turnstile → moolresha-web → Settings →
+ * Hostnames — add `moolresha.in`/`www.moolresha.in` there too, or verification will fail
+ * for anyone who reaches the Turnstile widget without going through the redirect).
  * Preview hostnames come from env.PREVIEW_ORIGIN.
  */
-export const PRODUCTION_HOSTNAMES: readonly string[] = ['moolresha.com', 'www.moolresha.com'];
+export const PRODUCTION_HOSTNAMES: readonly string[] = [
+  'moolresha.in',
+  'www.moolresha.in',
+  'moolresha.com',
+  'www.moolresha.com',
+];
 
 /**
  * The Turnstile verifier needs the secret, plus the optional preview origin
